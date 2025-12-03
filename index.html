@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ur">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramazan Countdown</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /* 👉 apni background image yahan laga dein */
+            background: url(fantastic-mosque-architecture-islamic-new-year-celebration.jpg) no-repeat center/cover;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 30px auto;
+            text-shadow: 0 0 10px #000;
+            color: aliceblue;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        .counter-box {
+            width: 90%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: space-evenly;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .item {
+            text-align: center;
+            padding: 20px 15px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.45);
+            min-width: 120px;
+            backdrop-filter: blur(3px);
+        }
+
+        .num {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .label {
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Ramazan Countdown</h1>
+
+    <div class="counter-box">
+
+        <div class="item">
+            <div class="num" id="months">0</div>
+            <div class="label">Months</div>
+        </div>
+
+        <div class="item">
+            <div class="num" id="days">0</div>
+            <div class="label">Days</div>
+        </div>
+
+        <div class="item">
+            <div class="num" id="hours">0</div>
+            <div class="label">Hours</div>
+        </div>
+
+        <div class="item">
+            <div class="num" id="minutes">0</div>
+            <div class="label">Minutes</div>
+        </div>
+
+        <div class="item">
+            <div class="num" id="seconds">0</div>
+            <div class="label">Seconds</div>
+        </div>
+
+    </div>
+
+    <script>
+        let targetDate = "2026-03-18T00:00:00"; // apni Ramadan date daal dein
+
+        function addMonth(date) {
+            let d = new Date(date);
+            let day = d.getDate();
+            d.setDate(1);
+            d.setMonth(d.getMonth() + 1);
+            let daysInNew = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+            d.setDate(Math.min(day, daysInNew));
+            return d;
+        }
+
+        function computeRemaining(now, target) {
+            if (now >= target) return null;
+
+            let temp = new Date(now);
+            let months = 0;
+            while (true) {
+                let next = addMonth(temp);
+                if (next <= target) {
+                    months++;
+                    temp = next;
+                } else break;
+            }
+
+            let diff = target - temp;
+
+            let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            diff -= days * 24 * 60 * 60 * 1000;
+
+            let hours = Math.floor(diff / (1000 * 60 * 60));
+            diff -= hours * 60 * 60 * 1000;
+
+            let minutes = Math.floor(diff / (1000 * 60));
+            diff -= minutes * 60 * 1000;
+
+            let seconds = Math.floor(diff / 1000);
+
+            return { months, days, hours, minutes, seconds };
+        }
+
+        function updateCountdown() {
+            let now = new Date();
+            let target = new Date(targetDate);
+
+            let r = computeRemaining(now, target);
+            if (!r) return;
+
+            document.getElementById("months").textContent = r.months;
+            document.getElementById("days").textContent = r.days;
+            document.getElementById("hours").textContent = r.hours;
+            document.getElementById("minutes").textContent = r.minutes;
+            document.getElementById("seconds").textContent = r.seconds;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+
+</body>
+
+</html>
